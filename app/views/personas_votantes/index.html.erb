@@ -1,0 +1,165 @@
+<style>
+  body {
+    background-color: #f5fdf7; /* Verde pastel muy suave */
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  h1 {
+    color: #2e7d32; /* Verde más intenso */
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .filter-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    max-width: 900px;
+    margin: auto;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+  }
+
+  label {
+    font-weight: bold;
+    color: #388e3c;
+    margin-bottom: 5px;
+  }
+
+  input[type="text"] {
+    padding: 8px;
+    border: 1px solid #c8e6c9;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  input[type="text"]:focus {
+    border-color: #66bb6a;
+    box-shadow: 0 0 5px rgba(102, 187, 106, 0.5);
+  }
+
+  .btn-primary {
+    background-color: #66bb6a;
+    color: white !important;    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background-color: #57a05c;
+  }
+
+  .btn-secondary {
+    background-color: #c8e6c9;
+    color: #2e7d32;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    background-color: #a5d6a7;
+  }
+
+  .table-container {
+    max-width: 1000px;
+    margin: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  thead {
+    background-color: #a5d6a7;
+  }
+
+  th, td {
+    padding: 12px;
+    text-align: left;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f1f8f2;
+  }
+
+  tbody tr:hover {
+    background-color: #e0f2e9;
+  }
+</style>
+
+<h1>Gestión de Población Votante</h1>
+
+<div class="form-row" style="justify-content: flex-end; margin-bottom: 20px; max-width: 900px; margin-left: auto; margin-right: auto;">
+  <%= link_to "Ir a Login Admin", new_admin_user_session_path, class: "btn-primary" %>
+</div>
+
+<div class="filter-card">
+  <%= form_with url: personas_votantes_path, method: :get, local: true do %>
+    <div class="form-row">
+      <div class="form-group">
+        <%= label_tag :nombre, "Nombre:" %>
+        <%= text_field_tag :nombre, params[:nombre], placeholder: "Ej: Juan Pérez" %>
+      </div>
+      <div class="form-group">
+        <%= label_tag :municipio, "Municipio:" %>
+        <%= text_field_tag :municipio, params[:municipio], placeholder: "Ej: Medellín" %>
+      </div>
+    </div>
+    <div class="form-row">
+      <%= submit_tag "Filtrar", class: "btn-primary" %>
+      <%= link_to "Limpiar", personas_votantes_path, class: "btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Municipio</th>
+        <th>Barrio</th>
+        <th>Líder</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @personas_votantes.each do |persona| %>
+        <tr>
+          <td><%= persona.primer_nombre %></td>
+          <td><%= persona.primer_apellido %></td>
+          <td><%= persona.municipio&.nombre %></td>
+          <td><%= persona.barrio&.nombre %></td>
+          <td><%= persona.lider&.nombre %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

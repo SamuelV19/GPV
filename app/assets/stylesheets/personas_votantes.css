@@ -1,0 +1,68 @@
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: #f8f9fa;
+}
+
+.container {
+  width: 90%;
+  margin: 20px auto;
+}
+
+.main-title {
+  text-align: center;
+  font-size: 2rem;
+  color: #006400; /* Verde institucional */
+  margin-bottom: 20px;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  border: 2px solid #006400;
+  border-radius: 5px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filters select {
+  padding: 8px;
+  border: 1px solid #006400;
+  border-radius: 5px;
+  flex: 1;
+}
+
+.tabla-votantes {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-votantes th {
+  background-color: #006400;
+  color: white;
+  padding: 10px;
+}
+
+.tabla-votantes td {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+.btn-buscar {
+  background-color: #006400;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  margin-top: 15px;
+  border-radius: 5px;
+}
+
+.btn-buscar:hover {
+  background-color: #004d00;
+}
